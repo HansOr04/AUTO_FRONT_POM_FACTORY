@@ -7,10 +7,6 @@ public class Hooks {
 
     private static boolean userRegistered = false;
 
-    private static final String TEST_EMAIL = System.getProperty("test.email", "");
-    private static final String TEST_PASSWORD = System.getProperty("test.password", "");
-    private static final String TEST_NAME = "Test User";
-
     @Before(order = 1)
     public void registerUserOnce() {
         if (userRegistered) {
@@ -19,13 +15,14 @@ public class Hooks {
         try {
             RegisterPage registerPage = new RegisterPage();
             registerPage.navigateTo();
-            registerPage.fillDisplayName(TEST_NAME);
-            registerPage.fillEmail(TEST_EMAIL);
-            registerPage.fillPassword(TEST_PASSWORD);
-            registerPage.fillConfirmPassword(TEST_PASSWORD);
+            registerPage.fillDisplayName(TestCredentials.NAME);
+            registerPage.fillEmail(TestCredentials.EMAIL);
+            registerPage.fillPassword(TestCredentials.PASSWORD);
+            registerPage.fillConfirmPassword(TestCredentials.PASSWORD);
             registerPage.clickSubmit();
-            userRegistered = true;
+            Thread.sleep(1500);
         } catch (Exception ignored) {
+        } finally {
             userRegistered = true;
         }
     }

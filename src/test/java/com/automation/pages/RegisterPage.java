@@ -1,6 +1,8 @@
 package com.automation.pages;
 
 import net.serenitybdd.core.pages.PageObject;
+import org.openqa.selenium.JavascriptExecutor;
+import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.PageFactory;
@@ -31,23 +33,19 @@ public class RegisterPage extends PageObject {
     }
 
     public void fillDisplayName(String name) {
-        displayNameInput.clear();
-        displayNameInput.sendKeys(name);
+        fillReactInput(displayNameInput, name);
     }
 
     public void fillEmail(String email) {
-        emailInput.clear();
-        emailInput.sendKeys(email);
+        fillReactInput(emailInput, email);
     }
 
     public void fillPassword(String password) {
-        passwordInput.clear();
-        passwordInput.sendKeys(password);
+        fillReactInput(passwordInput, password);
     }
 
     public void fillConfirmPassword(String password) {
-        confirmPasswordInput.clear();
-        confirmPasswordInput.sendKeys(password);
+        fillReactInput(confirmPasswordInput, password);
     }
 
     public void clickSubmit() {
@@ -58,5 +56,18 @@ public class RegisterPage extends PageObject {
         return getDriver().getCurrentUrl().contains("/login") ||
                getDriver().getCurrentUrl().equals("http://localhost:3000/") ||
                getDriver().getCurrentUrl().equals("http://localhost:3000");
+    }
+
+    private void fillReactInput(WebElement element, String value) {
+        element.click();
+        element.sendKeys(Keys.chord(Keys.CONTROL, "a"));
+        element.sendKeys(Keys.DELETE);
+        JavascriptExecutor js = (JavascriptExecutor) getDriver();
+        js.executeScript(
+            "var nativeInputValueSetter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value').set;" +
+            "nativeInputValueSetter.call(arguments[0], arguments[1]);" +
+            "arguments[0].dispatchEvent(new Event('input', { bubbles: true }));",
+            element, value
+        );
     }
 }

@@ -15,8 +15,8 @@ public class TransactionStepDefinitions {
     private final LoginPage loginPage = new LoginPage();
     private final DashboardPage dashboardPage = new DashboardPage();
 
-    private static final String TEST_EMAIL = System.getProperty("test.email", "");
-    private static final String TEST_PASSWORD = System.getProperty("test.password", "");
+    private static final String TEST_EMAIL    = TestCredentials.EMAIL;
+    private static final String TEST_PASSWORD = TestCredentials.PASSWORD;
 
     @Dado("el usuario se encuentra en la página de inicio de sesión")
     public void elUsuarioSeEncuentraEnLaPáginaDeInicioDeSesión() {
@@ -58,6 +58,7 @@ public class TransactionStepDefinitions {
         dashboardPage.clickNewTransaction();
         dashboardPage.fillDescription(descripcion);
         dashboardPage.fillAmount(monto);
+        dashboardPage.selectFirstCategory();
         dashboardPage.saveTransaction();
     }
 

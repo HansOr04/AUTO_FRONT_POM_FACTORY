@@ -42,8 +42,12 @@ dependencies {
 
 test {
     systemProperty 'cucumber.filter.tags', System.getProperty('cucumber.filter.tags', '')
-    systemProperty 'test.email', System.getProperty('test.email', '')
-    systemProperty 'test.password', System.getProperty('test.password', '')
+    if (System.getProperty('test.email')) {
+        systemProperty 'test.email', System.getProperty('test.email')
+    }
+    if (System.getProperty('test.password')) {
+        systemProperty 'test.password', System.getProperty('test.password')
+    }
 }
 
 serenity {
