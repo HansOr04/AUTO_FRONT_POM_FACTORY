@@ -73,7 +73,6 @@ public class DashboardPage extends PageObject {
 
     public void selectFirstCategory() {
         WebDriverWait wait = new WebDriverWait(getDriver(), Duration.ofSeconds(10));
-        // El segundo button[role='combobox'] es el de Categoría (el primero es Tipo)
         java.util.List<WebElement> combos = wait.until(
             ExpectedConditions.numberOfElementsToBeMoreThan(
                 By.cssSelector("button[role='combobox']"), 1
@@ -82,7 +81,6 @@ public class DashboardPage extends PageObject {
         WebElement categoryTrigger = combos.get(1);
         categoryTrigger.click();
         waitABit(600);
-        // Radix UI renderiza las opciones en un portal al nivel del body
         WebElement firstItem = wait.until(ExpectedConditions.elementToBeClickable(
             By.cssSelector("[data-slot='select-item']")
         ));

@@ -31,7 +31,6 @@ public class LoginPage extends PageObject {
 
     public void navigateTo() {
         getDriver().get("http://localhost:3000");
-        // Limpiar sesión activa para forzar pantalla de login
         getDriver().manage().deleteAllCookies();
         ((JavascriptExecutor) getDriver()).executeScript("window.localStorage.clear(); window.sessionStorage.clear();");
         getDriver().get("http://localhost:3000/login");
