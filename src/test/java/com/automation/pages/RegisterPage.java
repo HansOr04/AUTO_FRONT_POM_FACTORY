@@ -1,13 +1,13 @@
 package com.automation.pages;
 
 import net.serenitybdd.core.pages.PageObject;
-import org.openqa.selenium.JavascriptExecutor;
-import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.PageFactory;
 
 public class RegisterPage extends PageObject {
+
+    private static final String BASE_URL = PageConstants.BASE_URL;
 
     @FindBy(id = "displayName")
     private WebElement displayNameInput;
@@ -29,23 +29,23 @@ public class RegisterPage extends PageObject {
     }
 
     public void navigateTo() {
-        getDriver().get("http://localhost:3000/register");
+        getDriver().get(BASE_URL + "/register");
     }
 
     public void fillDisplayName(String name) {
-        fillReactInput(displayNameInput, name);
+        ReactInputHelper.fill(getDriver(), displayNameInput, name);
     }
 
     public void fillEmail(String email) {
-        fillReactInput(emailInput, email);
+        ReactInputHelper.fill(getDriver(), emailInput, email);
     }
 
     public void fillPassword(String password) {
-        fillReactInput(passwordInput, password);
+        ReactInputHelper.fill(getDriver(), passwordInput, password);
     }
 
     public void fillConfirmPassword(String password) {
-        fillReactInput(confirmPasswordInput, password);
+        ReactInputHelper.fill(getDriver(), confirmPasswordInput, password);
     }
 
     public void clickSubmit() {
@@ -53,21 +53,9 @@ public class RegisterPage extends PageObject {
     }
 
     public boolean isOnLoginPage() {
-        return getDriver().getCurrentUrl().contains("/login") ||
-               getDriver().getCurrentUrl().equals("http://localhost:3000/") ||
-               getDriver().getCurrentUrl().equals("http://localhost:3000");
-    }
-
-    private void fillReactInput(WebElement element, String value) {
-        element.click();
-        element.sendKeys(Keys.chord(Keys.CONTROL, "a"));
-        element.sendKeys(Keys.DELETE);
-        JavascriptExecutor js = (JavascriptExecutor) getDriver();
-        js.executeScript(
-            "var nativeInputValueSetter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value').set;" +
-            "nativeInputValueSetter.call(arguments[0], arguments[1]);" +
-            "arguments[0].dispatchEvent(new Event('input', { bubbles: true }));",
-            element, value
-        );
+        String currentUrl = getDriver().getCurrentUrl();
+        return currentUrl.contains("/login") ||
+               currentUrl.equals(BASE_URL + "/") ||
+               currentUrl.equals(BASE_URL);
     }
 }

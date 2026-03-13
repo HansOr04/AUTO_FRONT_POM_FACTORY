@@ -2,6 +2,10 @@ package com.automation.stepdefinitions;
 
 import com.automation.pages.RegisterPage;
 import io.cucumber.java.Before;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
+
+import java.time.Duration;
 
 public class Hooks {
 
@@ -20,7 +24,9 @@ public class Hooks {
             registerPage.fillPassword(TestCredentials.PASSWORD);
             registerPage.fillConfirmPassword(TestCredentials.PASSWORD);
             registerPage.clickSubmit();
-            Thread.sleep(1500);
+            new WebDriverWait(registerPage.getDriver(), Duration.ofSeconds(10))
+                .until(ExpectedConditions.not(
+                    ExpectedConditions.urlContains("/register")));
         } catch (Exception ignored) {
         } finally {
             userRegistered = true;

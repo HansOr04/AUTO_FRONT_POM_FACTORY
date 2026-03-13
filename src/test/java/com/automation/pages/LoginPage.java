@@ -12,6 +12,8 @@ import java.time.Duration;
 
 public class LoginPage extends PageObject {
 
+    private static final String BASE_URL = PageConstants.BASE_URL;
+
     private WebElement emailInput() {
         return waitFor(By.id("email"));
     }
@@ -30,38 +32,26 @@ public class LoginPage extends PageObject {
     }
 
     public void navigateTo() {
-        getDriver().get("http://localhost:3000");
+        getDriver().get(BASE_URL);
         getDriver().manage().deleteAllCookies();
-        ((JavascriptExecutor) getDriver()).executeScript("window.localStorage.clear(); window.sessionStorage.clear();");
-        getDriver().get("http://localhost:3000/login");
+        ((JavascriptExecutor) getDriver()).executeScript(
+            "window.localStorage.clear(); window.sessionStorage.clear();");
+        getDriver().get(BASE_URL + "/login");
         new WebDriverWait(getDriver(), Duration.ofSeconds(10))
             .until(ExpectedConditions.presenceOfElementLocated(By.id("email")));
     }
 
     public void enterEmail(String email) {
-        fillReactInput(emailInput(), email);
+        ReactInputHelper.fill(getDriver(), emailInput(), email);
     }
 
     public void enterPassword(String password) {
-        fillReactInput(passwordInput(), password);
+        ReactInputHelper.fill(getDriver(), passwordInput(), password);
     }
 
     public void clickLoginButton() {
         loginButton().click();
         new WebDriverWait(getDriver(), Duration.ofSeconds(10))
             .until(driver -> !driver.getCurrentUrl().contains("/login"));
-    }
-
-    private void fillReactInput(WebElement element, String value) {
-        element.click();
-        element.sendKeys(Keys.chord(Keys.CONTROL, "a"));
-        element.sendKeys(Keys.DELETE);
-        JavascriptExecutor js = (JavascriptExecutor) getDriver();
-        js.executeScript(
-            "var nativeInputValueSetter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value').set;" +
-            "nativeInputValueSetter.call(arguments[0], arguments[1]);" +
-            "arguments[0].dispatchEvent(new Event('input', { bubbles: true }));",
-            element, value
-        );
     }
 }
